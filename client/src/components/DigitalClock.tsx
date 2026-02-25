@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ThemeConfig } from "@/lib/themes";
+import { getDailyQuote } from "@/lib/quotes";
 
 interface Props {
   theme: ThemeConfig;
@@ -11,6 +12,7 @@ interface Props {
 
 export default function DigitalClock({ theme, showSeconds, use24Hour, customText }: Props) {
   const [time, setTime] = useState(new Date());
+  const quote = useMemo(() => getDailyQuote(), []);
 
   useEffect(() => {
     const interval = setInterval(() => setTime(new Date()), 1000);
@@ -118,6 +120,35 @@ export default function DigitalClock({ theme, showSeconds, use24Hour, customText
           </motion.p>
         )}
       </AnimatePresence>
+
+      <motion.div
+        className="flex flex-col items-center gap-1 max-w-md text-center mt-2"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.6 }}
+        data-testid="daily-quote"
+      >
+        <p
+          className="text-xs md:text-sm italic leading-relaxed"
+          style={{
+            color: theme.surfaceText,
+            fontFamily: theme.labelFont,
+            opacity: 0.5,
+          }}
+        >
+          "{quote.text}"
+        </p>
+        <p
+          className="text-[10px] md:text-xs tracking-wider uppercase"
+          style={{
+            color: theme.surfaceText,
+            fontFamily: theme.labelFont,
+            opacity: 0.35,
+          }}
+        >
+          -- {quote.author}
+        </p>
+      </motion.div>
     </div>
   );
 }

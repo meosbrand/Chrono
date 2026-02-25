@@ -18,7 +18,8 @@ A Progressive Web App featuring a beautiful digital clock with Pomodoro timer fu
 
 ## File Structure
 - `shared/schema.ts` - TypeScript types and Zod schemas for settings, reminders, themes
-- `client/src/lib/themes.ts` - 6 theme definitions (Wooden, Chrome, Retro, Glass, Vintage, Neon)
+- `client/src/lib/themes.ts` - 7 theme definitions (Wooden, Chrome, Retro, Glass, Vintage, Neon, Pitch Black)
+- `client/src/lib/quotes.ts` - 31 productivity quotes with daily rotation
 - `client/src/lib/sounds.ts` - Web Audio API sound generators
 - `client/src/lib/store.ts` - localStorage helpers
 - `client/src/hooks/use-timer.ts` - Pomodoro timer logic
@@ -38,6 +39,7 @@ A Progressive Web App featuring a beautiful digital clock with Pomodoro timer fu
 4. Glass Morphism - frosted translucent
 5. Vintage Analog - sepia tones, serif fonts
 6. Neon Cyberpunk - glowing neon colors
+7. Pitch Black - pure OLED black with white accents
 
 ## Features
 - Real-time digital clock with animated digit transitions
@@ -51,4 +53,5 @@ A Progressive Web App featuring a beautiful digital clock with Pomodoro timer fu
 - Interactive background with click particle effects
 - Floating ambient orbs
 - PWA installable
+- Daily productivity quote that changes every day
 - All settings saved to localStorage

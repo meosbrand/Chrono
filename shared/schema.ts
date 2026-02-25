@@ -7,6 +7,7 @@ export const ThemeId = z.enum([
   "glass",
   "vintage",
   "neon",
+  "pitchblack",
 ]);
 export type ThemeId = z.infer<typeof ThemeId>;
 
